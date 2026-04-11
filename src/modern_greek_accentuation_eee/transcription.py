@@ -1,7 +1,7 @@
 import unicodedata
-from modern_greek_accentuation.accentuation import remove_all_diacritics
-from modern_greek_accentuation.syllabify import modern_greek_syllabify
-from modern_greek_accentuation.resources import vowels, ancient_tr, modern_tr, ROUGH
+from modern_greek_accentuation_eee.accentuation import remove_all_diacritics
+from modern_greek_accentuation_eee.syllabify import modern_greek_syllabify
+from modern_greek_accentuation_eee.resources import vowels, ancient_tr, modern_tr, ROUGH
 import re
 
 """

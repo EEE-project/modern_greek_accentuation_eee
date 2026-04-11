@@ -1,7 +1,7 @@
 from __future__ import annotations
-from modern_greek_accentuation.accentuation import *
-from modern_greek_accentuation.resources import *
-from modern_greek_accentuation.syllabify import modern_greek_syllabify
+from modern_greek_accentuation_eee.accentuation import *
+from modern_greek_accentuation_eee.resources import *
+from modern_greek_accentuation_eee.syllabify import modern_greek_syllabify
 from typing import List
 
 

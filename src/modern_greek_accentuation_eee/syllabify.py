@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from modern_greek_accentuation.resources import *
+from modern_greek_accentuation_eee.resources import *
 from typing import List
 
 

@@ -1,14 +1,14 @@
 from __future__ import annotations
 
 
-from modern_greek_accentuation._helpers import raise_type_exception, AccentType
-from modern_greek_accentuation.syllabify import *
-from modern_greek_accentuation.resources import PENULTIMATE, ANTEPENULTIMATE, ULTIMATE, INCORRECT_ACCENT
+from modern_greek_accentuation_eee._helpers import raise_type_exception, AccentType
+from modern_greek_accentuation_eee.syllabify import *
+from modern_greek_accentuation_eee.resources import PENULTIMATE, ANTEPENULTIMATE, ULTIMATE, INCORRECT_ACCENT
 import unicodedata
 
 """
 **It is highly recommended to use in the below functions accent variables instead of strings. You can import them from resource module**
-`from modern_greek_accentuation.resources import PENULTIMATE, ANTEPENULTIMATE, ULTIMATE, INCORRECT_ACCENT`
+`from modern_greek_accentuation_eee.resources import PENULTIMATE, ANTEPENULTIMATE, ULTIMATE, INCORRECT_ACCENT`
 """
 
 def remove_diacritics(*diacritics: list[str], diaeresis: bool = True) -> func:
