@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from _ctypes_test import func
-from _testcapi import raise_exception
 
 from modern_greek_accentuation._helpers import raise_type_exception, AccentType
 from modern_greek_accentuation.syllabify import *
