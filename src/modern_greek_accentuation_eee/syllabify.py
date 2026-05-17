@@ -28,9 +28,8 @@ def _cut_off_syllable(word: str, true_syllabification=False) -> tuple[str | None
                     border += 1
 
                 elif all_letters[border + 1] + letter in [d for d in diphtongs if d not in ['αη', 'οη', 'άη', 'όη',
-                                                                                            'άι', 'αϊ', 'όι', 'οϊ'
-                                                                                            ]] and not \
-                        true_syllabification:
+                                                                                             'άι', 'αϊ', 'όι', 'οϊ'
+                                                                                             ]] and not true_syllabification:
 
                     border += 1
                 # check if sth else
