@@ -12,10 +12,15 @@ Python 3 library for analyzing, accenting, syllabification, augmentation and tra
 
 ## Installation
 
-Use the package manager [pip](https://pip.pypa.io/en/stable/) to install modern-greek-accentuation.
+Use the package manager [pip](https://pip.pypa.io/en/stable/) to install modern-greek-accentuation-eee.
 
 ```bash
-pip install modern-greek-accentuation
+pip install modern-greek-accentuation-eee
+```
+
+Development version (latest, from Codeberg):
+```bash
+pip install "modern-greek-accentuation-eee @ git+https://codeberg.org/EEE-project/modern_greek_accentuation_eee.git"
 ```
 
 ## Usage
