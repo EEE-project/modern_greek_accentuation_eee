@@ -1,5 +1,5 @@
 from unittest import TestCase
-from modern_greek_accentuation import transcription
+from modern_greek_accentuation_eee import transcription
 
 
 class TranscriptionSimple(TestCase):

@@ -1,5 +1,5 @@
 from unittest import TestCase
-from modern_greek_accentuation import augmentify
+from modern_greek_accentuation_eee import augmentify
 
 
 # from icecream import ic

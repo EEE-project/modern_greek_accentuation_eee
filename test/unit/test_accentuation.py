@@ -1,7 +1,7 @@
 from typing import Type
 from unittest import TestCase
-from modern_greek_accentuation import accentuation
-from modern_greek_accentuation.resources import ANTEPENULTIMATE, PENULTIMATE, ULTIMATE
+from modern_greek_accentuation_eee import accentuation
+from modern_greek_accentuation_eee.resources import ANTEPENULTIMATE, PENULTIMATE, ULTIMATE
 
 
 # from icecream import ic
