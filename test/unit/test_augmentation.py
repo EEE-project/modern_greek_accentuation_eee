@@ -193,16 +193,29 @@ class DeAugment(TestCase):
         self.assertEqual(('παραβη',), r, )
 
     def test_deaugment_enekrina(self):
-        r = augmentify.deaugment_prefixed_form('ενέκρινα'),
-        self.assertEqual(('εγκρινα',), r)
+        r = augmentify.deaugment_prefixed_form('ενέκριν'),
+        self.assertEqual(('εγκριν',), r)
 
-    def test_deaugment_enekrina(self):
+    def test_deaugment_exebal(self):
         r = augmentify.deaugment_prefixed_form('εξέβαλ'),
         self.assertEqual(('εκβαλ',), r)
 
     def test_deaugment_past_form(self):
         r = augmentify.deaugment_past_form('έκανες', 'κάνω'),
         self.assertEqual(('κανες',), r)
+
+    def test_deaugment_nu_before_mu_and_phi(self):
+        self.assertEqual('συμφερ', augmentify.deaugment_prefixed_form('συνέφερ'))
+        self.assertEqual('εμμειν', augmentify.deaugment_prefixed_form('ενέμειν'))
+
+    def test_deaugment_stem(self):
+        self.assertEqual('καν', augmentify.deaugment_stem('έκαν', 'κάνω'))
+        self.assertIsNone(augmentify.deaugment_stem('κάνε', 'κάνω'))    # no augment
+        self.assertIsNone(augmentify.deaugment_stem('ήθελες', 'θέλω'))  # three syllables
+        self.assertIsNone(augmentify.deaugment_stem('ήπι', 'πίνω'))     # ends in ι
+
+    def test_deaugment_past_form_restores_the_vowel_of_the_lemma(self):
+        self.assertEqual('ελπιζα', augmentify.deaugment_past_form('ήλπιζα', 'ελπίζω'))
 
 
 

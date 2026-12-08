@@ -183,14 +183,8 @@ def deaugment_stem(stem: str, lemma: str) -> str | None:
     :return: deaugmented (if augment wasn't accented in the first place) verb stem without accent, if not able to create, return None
     """
 
-    if count_syllables(stem, true_syllabification=False) == 2 and stem[-1] != 'ι':
-        if stem[0] in ['έ', 'ή']:
-            deagmented_stem = stem[1:]
-            if lemma[0] in ['ε', 'α', 'ά', 'έ'] and stem[0] in ['ή']:
-                deagmented_stem = lemma[0] + deagmented_stem
-            elif lemma[0] == 'ε':
-                deagmented_stem = stem
-            return remove_all_accents(deagmented_stem)
+    if count_syllables(stem, true_syllabification=False) == 2 and stem[-1] != 'ι' and stem[0] in ['έ', 'ή']:
+        return deaugment_past_form(stem, lemma)
     return None
 
 
@@ -209,12 +203,12 @@ def deaugment_prefixed_form(stem: str) -> str:
                 # we don't want to remove augment if the augment wasnt accented in the first place
                 return remove_all_accents(stem)
 
-            elif prefix[-1] == 'ν':
+            elif prefix[-1] == 'ν' and verb:
                 if verb[0] in ['γ', 'χ', 'κ', 'ξ']:
                     prefix = prefix[:-1] + 'γ'
                 if verb[0] == 'λ':
                     prefix = prefix[:-1] + 'λ'
-                if verb[0] in ['μ' 'φ', 'β', 'π', 'ψ']:
+                if verb[0] in ['μ', 'φ', 'β', 'π', 'ψ']:
                     prefix = prefix[:-1] + 'μ'
                 if verb[0] in ['σ', 'ζ']:
                     prefix = prefix[:-1]
@@ -231,11 +225,11 @@ def deaugment_past_form(form: str, lemma: str) -> str:
     :return: deaugmented form if successful, else the given form, with removed accents
     """
 
-    if form[0] in ['έ', 'ή']:
+    if form[:1] in ['έ', 'ή']:
         deagmented_stem = form[1:]
-        if lemma[0] in ['ε', 'α', 'ά', 'έ'] and form[0] in ['ή']:
+        if lemma[:1] in ['ε', 'α', 'ά', 'έ'] and form[0] in ['ή']:
             deagmented_stem = lemma[0] + deagmented_stem
-        elif lemma[0] == 'ε':
+        elif lemma[:1] == 'ε':
             deagmented_stem = form
         return remove_all_accents(deagmented_stem)
     return remove_all_accents(form)

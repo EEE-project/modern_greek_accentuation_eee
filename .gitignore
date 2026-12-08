@@ -283,3 +283,5 @@ pip-selfcheck.json
 # End of https://www.toptal.com/developers/gitignore/api/python,virtualenv,pycharm
 
 
+# any `uv run` here writes it; no [project] table, so it is empty
+uv.lock

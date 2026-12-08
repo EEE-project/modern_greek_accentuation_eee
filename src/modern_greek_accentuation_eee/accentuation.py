@@ -20,7 +20,7 @@ def remove_diacritics(*diacritics: list[str], diaeresis: bool = True) -> func:
 
     :param diacritics: List of diacritics to be removed, these are the possiblities: PSILI, DASIA, OXIA, VARIA, PERISPOMENI, YPOGEGRAMMENI, DIAERESIS (import them from `resource` module).
     :param diaeresis: If dieresis is set to True, it checks if dieresis is expected because of accent position and in such a case dieresis is added.
-    :return: Function that will remove diacritics that were set as *args from a given string.
+    :return: Function that will remove diacritics that were set as ``*diacritics`` from a given string.
     """
 
     def _(text: str, dieresis=diaeresis) -> str:
@@ -48,7 +48,7 @@ Remove all diacritics.
 
 remove_all_diacritics_with_dier = remove_diacritics(PSILI, DASIA, OXIA, VARIA, PERISPOMENI, YPOGEGRAMMENI, DIAERESIS)
 """
-Remove all diacritics but dieresis
+Remove all diacritics, dieresis included.
 """
 #
 
@@ -89,7 +89,7 @@ def convert_to_monotonic(sentence_or_word: str, one_syllable_rule: bool = True) 
     words = sentence_or_word.split()
     removed_one_syllable_accent = []
     excluded = ['ή']
-    if sentence_or_word[-1] == ';':
+    if sentence_or_word.endswith(';'):
         excluded = ['ή', 'πού', 'πώς']
     for word in words:
         if one_syllable_rule:
@@ -155,7 +155,7 @@ def put_accent_on_a_vowel(vowel: str) -> str:
 def put_accent_on_syllable(syllable: str) -> str:
     """
     :param syllable: A single syllable, already accented or not.
-    :return: An accented with the acute accent syllable
+    :return: An accented with the acute accent syllable; a syllable without a vowel comes back unchanged
     """
     raise_type_exception(syllable, str)
 
@@ -185,9 +185,7 @@ def put_accent_on_syllable(syllable: str) -> str:
                 break
 
     # but if accent makes diaeresis redundant, it should be removed
-    accented_syllable = remove_redundand_diaeresis(accented_syllable)
-
-    return accented_syllable
+    return remove_redundand_diaeresis(syllable)  # the accented text, or the input if it has no vowel
 
 
 def where_is_accent(word: str, true_syllabification=True) -> AccentType | None:
@@ -277,7 +275,7 @@ def put_accent_on_the_ultimate(word: str, accent_one_syllable=True, second_accen
 
     syllables = modern_greek_syllabify(word, true_syllabification=true_syllabification)
 
-    if not accent_one_syllable and len(syllables) < 2:
+    if not syllables or (not accent_one_syllable and len(syllables) < 2):
         return remove_all_diacritics(word)
 
     to_be_accented = syllables[-1]

@@ -32,6 +32,8 @@ def simple_transcription(word: str, h=None, modern: bool = False) -> str:
     for syllable in syllabified:
         s = syllable
         syllable = remove_all_diacritics(syllable)
+        if not syllable:  # a lone accent mark has nothing to transcribe
+            continue
         transcribed_syllable = ''
         while True:
             if syllable[:2].lower() in transcr_meth['digraphs'].keys():
@@ -92,6 +94,8 @@ def has_rough_breathing(word: str) -> bool:
     :param word: a single word
     :return: True if rough breathing detected, else False
     """
+    if not word:
+        return False
     decomposed = unicodedata.normalize("NFD", word[0])
 
     if decomposed[0].lower() in vowels:

@@ -4,11 +4,11 @@ Accentuation
 
 =========================================
 
->>> from src.accentuation import *
+>>> from modern_greek_accentuation_eee.accentuation import *
 
 The
 
-The  ``modern-greek-accentuation.accentuation`` module allows analysis and manipulation
+The  ``modern_greek_accentuation_eee.accentuation`` module allows analysis and manipulation
 of Modern Greek words in terms of their diacritics
 
 You can remove all accents
@@ -28,7 +28,7 @@ It also removes diacritics from the polytonic system
 
 If you want, you can remove also diaeresis
 
->>> remove_all_diacritics_with_diaer('προϋπηρεσία')
+>>> remove_all_diacritics_with_dier('προϋπηρεσία')
 'προυπηρεσια'
 
 And if you want to remove only diaeresis
@@ -116,7 +116,7 @@ If you have a text in polytonic system, and you want to get it in monotonic, use
 SYLLABIFICATION
 ===============
 
->>> from src.syllabify import *
+>>> from modern_greek_accentuation_eee.syllabify import *
 
 >>> modern_greek_syllabify('άνθρωπος')
 ['άν', 'θρω', 'πος']
@@ -166,7 +166,7 @@ SYLLABIFICATION
 
 AUGMENTATION
 ============
->>> from src.augmentify import *
+>>> from modern_greek_accentuation_eee.augmentify import *
 
 Functions in this module help to deal with augments, reduplications and also internal augment,
 but the results always need to be checked against a database of Modern Greek words.
@@ -190,17 +190,6 @@ True
 
 
 
-This function add a recessive accent and removes augment where it's necessary, that is why you have to give a present simple form of a verb
-
->>> put_accent_on_past_tense('εκανε', 'κάνω')
-'έκανε'
-
->>> put_accent_on_past_tense('εκαναμε', 'κάνω')
-'κάναμε'
-
->>> put_accent_on_past_tense('ηλπιζαμε', 'ελπίζω')
-'ελπίζαμε'
-
 Functions in this module help to deal with augments, reduplications and also internal augment,
 but the results always need to be checked against a database of Modern Greek words.
 
@@ -222,23 +211,12 @@ True
 True
 
 
-
-This function add a recessive accent and removes augment where it's necessary, that is why you have to give a present simple form of a verb
-
->>> put_accent_on_past_tense('εκανε', 'κάνω')
-'έκανε'
-
->>> put_accent_on_past_tense('εκαναμε', 'κάνω')
-'κάναμε'
-
->>> put_accent_on_past_tense('ηλπιζαμε', 'ελπίζω')
-'ελπίζαμε'
 
 
 TRANSCRIPTION
 =============
 
->>> from src.transcription import *
+>>> from modern_greek_accentuation_eee.transcription import *
 
 >>> simple_transcription('Βασίλης')
 'Basilhs'
